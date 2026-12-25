@@ -1,6 +1,6 @@
 require("dotenv").config();
 const express = require("express");
-
+const cors = require("cors");
 const studentRoutes = require("./routes/studentRoutes.js");
 
 const connectDB = require("./config/db");
@@ -15,6 +15,7 @@ const remove = require("./crud/delete.js"); // "delete" is a reserved word, so w
 // CRUD IMPORTS (added in Steps 6-9)
 
 const app = express();
+app.use(cors({ origin: process.env.CLIENT_ORIGIN})); // allow requests from the frontend
 app.use(express.json());
 
 connectDB(); // connect to MongoDB Atlas when the server starts
